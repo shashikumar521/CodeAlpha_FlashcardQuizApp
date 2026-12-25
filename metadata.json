@@ -1,0 +1,6 @@
+{
+  "name": "FlashLearn",
+  "description": "A clean, touch-friendly flashcard study app for organizing subjects, practicing with quizzes, and tracking your learning progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

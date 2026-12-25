@@ -229,20 +229,20 @@ export const PracticeQuizView: React.FC<PracticeQuizViewProps> = ({
     <div className="min-h-[100dvh] md:min-h-screen flex flex-col">
       {/* Distraction-Free Quiz Header */}
       <header className="h-14 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md md:bg-light-surface-container-lowest md:dark:bg-dark-surface-container-low border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 md:border-light-outline-variant md:dark:border-dark-outline-variant px-4 md:px-gutter-md lg:px-gutter-lg flex items-center justify-between sticky top-0 z-20">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             aria-label="Exit quiz"
             onClick={onExit}
-            className="inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 -ml-2 shrink-0 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high cursor-pointer"
           >
             <Icon name="close" className="text-[22px]" />
           </button>
-          <h1 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+          <h1 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface truncate">
             Practice Quiz
           </h1>
         </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-md tabular-nums">
+        <span className="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-md tabular-nums whitespace-nowrap shrink-0">
           Score: {correctCount}/{answeredCount}
         </span>
       </header>
@@ -398,7 +398,7 @@ export const PracticeQuizView: React.FC<PracticeQuizViewProps> = ({
                 {subjectById.get(currentQuestion.card.subjectId)?.name ?? 'Deck'} ·{' '}
                 {currentQuestion.card.category}
               </span>
-              <h2 className="font-headline text-[19px] leading-[27px] md:text-headline-md text-light-on-surface dark:text-dark-on-surface text-pretty">
+              <h2 className="font-headline text-[19px] leading-[27px] md:text-headline-md text-light-on-surface dark:text-dark-on-surface text-pretty break-words">
                 {currentQuestion.card.question}
               </h2>
             </section>
@@ -458,7 +458,7 @@ export const PracticeQuizView: React.FC<PracticeQuizViewProps> = ({
                       >
                         {opt.label}
                       </span>
-                      <span className={`${textClass} break-words`}>{opt.text}</span>
+                      <span className={`${textClass} break-words min-w-0`}>{opt.text}</span>
                     </div>
                     {trailingIcon}
                   </button>

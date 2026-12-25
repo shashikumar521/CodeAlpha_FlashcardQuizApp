@@ -39,7 +39,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-light-on-surface/50 dark:bg-black/65 z-50 flex items-end sm:items-center justify-center p-gutter-md"
+      className="fixed inset-0 bg-light-on-surface/50 dark:bg-black/65 z-50 flex items-end sm:items-center justify-center p-0 sm:p-gutter-md"
       onClick={onCancel}
     >
       <section
@@ -47,7 +47,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-xl flex flex-col gap-4 animate-surface-enter"
+        className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-t-2xl sm:rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border-t sm:border border-light-outline-variant/70 dark:border-dark-outline-variant p-5 sm:p-gutter-lg pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-gutter-lg shadow-xl flex flex-col gap-4 animate-surface-enter"
       >
         <div className="flex items-start gap-3">
           <div className="w-11 h-11 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-error dark:text-dark-error flex items-center justify-center shrink-0">

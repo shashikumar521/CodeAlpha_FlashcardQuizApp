@@ -316,12 +316,12 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
                     {subj.categories.map((cat) => (
                       <div
                         key={cat}
-                        className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant pl-2.5 pr-1.5 py-0.5"
+                        className="inline-flex items-center gap-1 max-w-full rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant pl-2.5 pr-1.5 py-0.5"
                       >
                         <button
                           type="button"
                           onClick={() => onBrowseSubject(subj.id, cat)}
-                          className="font-label text-label-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer"
+                          className="font-label text-label-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer truncate min-w-0"
                         >
                           {cat}
                         </button>
@@ -330,7 +330,7 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
                             type="button"
                             aria-label={`Remove ${cat} from ${subj.name}`}
                             onClick={() => onRemoveCategory(subj.id, cat)}
-                            className="w-4 h-4 rounded-full flex items-center justify-center hover:bg-light-error-container hover:text-light-error cursor-pointer"
+                            className="w-5 h-5 shrink-0 rounded-full flex items-center justify-center hover:bg-light-error-container hover:text-light-error cursor-pointer"
                           >
                             <Icon name="close" className="text-[12px]" />
                           </button>

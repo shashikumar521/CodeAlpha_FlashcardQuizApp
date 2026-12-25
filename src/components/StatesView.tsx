@@ -14,8 +14,8 @@ export const StatesView: React.FC<StatesViewProps> = ({
   onClearFilters,
   onRetrySync,
 }) => (
-  <div className="min-h-screen flex flex-col">
-    <header className="h-14 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md lg:px-gutter-lg flex items-center gap-2 sticky top-0 z-20">
+  <div className="min-h-[100dvh] md:min-h-screen flex flex-col">
+    <header className="h-14 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md md:bg-light-surface-container-lowest md:dark:bg-dark-surface-container-low border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 md:border-light-outline-variant md:dark:border-dark-outline-variant px-4 md:px-gutter-md lg:px-gutter-lg flex items-center gap-2 sticky top-0 z-20">
       <button
         type="button"
         aria-label="Back"
@@ -24,14 +24,14 @@ export const StatesView: React.FC<StatesViewProps> = ({
       >
         <Icon name="arrow_back" className="text-[22px]" />
       </button>
-      <h1 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+      <h1 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface truncate">
         Empty &amp; Error States
       </h1>
     </header>
 
-    <main className="flex-1 p-gutter-md md:p-gutter-lg pb-24 md:pb-10 max-w-5xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-start">
+    <main className="flex-1 p-4 md:p-gutter-lg pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-10 max-w-5xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-gutter-md items-start">
       {/* Empty Deck State */}
-      <section className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col items-center text-center gap-3">
+      <section className="rounded-xl md:rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 md:border-light-outline-variant md:dark:border-dark-outline-variant p-5 md:p-gutter-lg shadow-sm flex flex-col items-center text-center gap-3">
         <div className="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
           <Icon name="style" className="text-[24px]" />
         </div>

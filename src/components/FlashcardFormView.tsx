@@ -102,22 +102,22 @@ export const FlashcardFormView: React.FC<FlashcardFormViewProps> = ({
     <div className="min-h-[100dvh] md:min-h-screen flex flex-col">
       {/* Top App Bar */}
       <header className="h-14 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md md:bg-light-surface-container-lowest md:dark:bg-dark-surface-container-low border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 md:border-light-outline-variant md:dark:border-dark-outline-variant px-4 md:px-gutter-md lg:px-gutter-lg flex items-center justify-between sticky top-0 z-20">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             aria-label="Back to My Flashcards"
             onClick={onCancel}
-            className="inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 -ml-2 shrink-0 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high cursor-pointer"
           >
             <Icon name="arrow_back" className="text-[22px]" />
           </button>
-          <h1 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+          <h1 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface truncate">
             {mode === 'add' ? 'Add Flashcard' : 'Edit Flashcard'}
           </h1>
         </div>
 
         {mode === 'add' ? (
-          <span className="px-2.5 py-0.5 rounded-full bg-light-primary/10 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-label text-label-sm">
+          <span className="px-2.5 py-0.5 rounded-full bg-light-primary/10 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-label text-label-sm whitespace-nowrap shrink-0">
             New Card
           </span>
         ) : (

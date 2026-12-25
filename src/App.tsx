@@ -502,7 +502,7 @@ export default function App() {
       : [];
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex">
+    <div className="min-h-[100dvh] overflow-x-clip bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex">
       <TabletNavRail
         currentRoute={route}
         profile={state.profile}

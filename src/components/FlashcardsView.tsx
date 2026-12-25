@@ -228,7 +228,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
             </button>
 
             {sortOpen && (
-              <div className="absolute right-0 mt-1.5 w-52 rounded-xl md:rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/70 dark:border-dark-outline-variant shadow-lg z-30 py-1 animate-surface-enter">
+              <div className="absolute right-0 mt-1.5 w-52 max-w-[calc(100vw-2rem)] rounded-xl md:rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/70 dark:border-dark-outline-variant shadow-lg z-30 py-1 animate-surface-enter">
                 {SORT_LABELS.map((opt) => (
                   <button
                     key={opt.value}
@@ -438,12 +438,12 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onStudyCard(card)}
-                    className="text-left flex flex-col gap-1.5 cursor-pointer group flex-1"
+                    className="text-left flex flex-col gap-1.5 cursor-pointer group flex-1 min-w-0"
                   >
-                    <h2 className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors">
+                    <h2 className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors break-words">
                       {card.question}
                     </h2>
-                    <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2">
+                    <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2 break-words">
                       {card.answer}
                     </p>
                   </button>

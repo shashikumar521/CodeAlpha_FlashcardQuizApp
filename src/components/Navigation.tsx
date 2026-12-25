@@ -92,9 +92,9 @@ export const TabletNavRail: React.FC<NavigationRailProps> = ({
 }) => (
   <aside
     aria-label="Tablet navigation"
-    className="hidden md:flex lg:hidden flex-col items-center w-20 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant sticky top-0 h-screen py-3 justify-between"
+    className="hidden md:flex lg:hidden flex-col items-center w-20 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant sticky top-0 h-[100dvh] py-3 justify-between gap-2"
   >
-    <div className="flex flex-col items-center gap-3 w-full">
+    <div className="flex flex-col items-center gap-3 w-full min-h-0 flex-1">
       <button
         type="button"
         aria-label="FlashLearn Home"
@@ -118,7 +118,10 @@ export const TabletNavRail: React.FC<NavigationRailProps> = ({
         {PRIMARY_TABS.map((tab) => {
           const isActive =
             currentRoute === tab.id ||
-            (tab.id === 'flashcards' && (currentRoute === 'add-card' || currentRoute === 'edit-card'));
+            (tab.id === 'flashcards' &&
+              (currentRoute === 'add-card' ||
+                currentRoute === 'edit-card' ||
+                currentRoute === 'states'));
           return (
             <button
               key={tab.id}
@@ -195,8 +198,8 @@ export const DesktopSidebar: React.FC<NavigationRailProps> = ({
   onAddCard,
   onStartQuiz,
 }) => (
-  <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant sticky top-0 h-screen">
-    <div className="h-14 px-5 flex items-center gap-2.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+  <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant sticky top-0 h-[100dvh]">
+    <div className="h-14 shrink-0 px-5 flex items-center gap-2.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
       <button
         type="button"
         onClick={() => onNavigate('home')}
@@ -226,7 +229,10 @@ export const DesktopSidebar: React.FC<NavigationRailProps> = ({
       {PRIMARY_TABS.map((tab) => {
         const isActive =
           currentRoute === tab.id ||
-          (tab.id === 'flashcards' && (currentRoute === 'add-card' || currentRoute === 'edit-card'));
+          (tab.id === 'flashcards' &&
+            (currentRoute === 'add-card' ||
+              currentRoute === 'edit-card' ||
+              currentRoute === 'states'));
         return (
           <button
             key={tab.id}

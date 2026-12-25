@@ -266,21 +266,21 @@ export const StudyView: React.FC<StudyViewProps> = ({
           <Icon name="arrow_back" className="text-[22px]" />
         </button>
 
-        <div className="relative flex flex-col items-center" ref={pickerRef}>
+        <div className="relative flex flex-col items-center min-w-0 flex-1 px-2" ref={pickerRef}>
           <button
             type="button"
             onClick={() => setDeckPickerOpen((prev) => !prev)}
-            className="inline-flex items-center gap-0.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary cursor-pointer max-w-[180px] sm:max-w-xs"
+            className="inline-flex items-center gap-0.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary cursor-pointer max-w-full sm:max-w-xs"
           >
             <span className="truncate">{activeDeckTitle}</span>
             <Icon name="expand_more" className="text-[16px] shrink-0" />
           </button>
-          <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+          <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
             {deckCards.length === 0 ? '0 cards' : `Card ${safeIndex + 1} of ${deckCards.length}`}
           </span>
 
           {deckPickerOpen && (
-            <div className="absolute top-12 w-60 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-lg z-40 py-1.5 animate-surface-enter">
+            <div className="absolute top-12 left-1/2 -translate-x-1/2 w-60 max-w-[calc(100vw-2rem)] max-h-[60dvh] overflow-y-auto rounded-xl sm:rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-lg z-40 py-1.5 animate-surface-enter">
               <button
                 type="button"
                 onClick={() => {
@@ -558,12 +558,12 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     type="button"
                     onClick={handleFlip}
                     aria-label="Reveal answer"
-                    className="my-auto py-3 sm:py-4 text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md"
+                    className="my-auto py-3 sm:py-4 w-full max-h-[240px] overflow-y-auto text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md"
                   >
-                    <p className="font-body text-body-sm text-light-secondary dark:text-dark-secondary mb-2">
+                    <p className="font-body text-body-sm text-light-secondary dark:text-dark-secondary mb-2 break-words">
                       {subjectById.get(activeCard.subjectId)?.name ?? 'Deck'} · {activeCard.category}
                     </p>
-                    <h1 className="font-headline text-[19px] leading-[27px] font-semibold sm:text-headline-md lg:text-[26px] lg:leading-[34px] text-light-on-surface dark:text-dark-on-surface text-balance">
+                    <h1 className="font-headline text-[19px] leading-[27px] font-semibold sm:text-headline-md lg:text-[26px] lg:leading-[34px] text-light-on-surface dark:text-dark-on-surface text-balance break-words">
                       {activeCard.question}
                     </h1>
                   </button>
@@ -596,8 +596,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     </button>
                   </div>
 
-                  <div className="my-auto flex flex-col gap-3 overflow-y-auto max-h-[260px] pr-0.5">
-                    <h2 className="font-headline text-[17px] leading-[25px] font-medium sm:text-headline-sm lg:text-headline-md text-light-on-surface dark:text-dark-on-surface text-pretty">
+                  <div className="my-auto flex flex-col gap-3 overflow-y-auto max-h-[260px] pr-0.5 min-w-0">
+                    <h2 className="font-headline text-[17px] leading-[25px] font-medium sm:text-headline-sm lg:text-headline-md text-light-on-surface dark:text-dark-on-surface text-pretty break-words">
                       {activeCard.answer}
                     </h2>
 

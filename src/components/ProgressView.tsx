@@ -161,7 +161,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
 
         {/* Status Summary Strip */}
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-gutter-sm">
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-gutter-sm">
           {[
             { label: 'Total Cards', value: totalCards, tone: 'text-light-on-surface dark:text-dark-on-surface' },
             { label: 'Studied', value: studiedCount, tone: 'text-light-primary dark:text-dark-primary' },
@@ -261,10 +261,10 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     className="w-full text-left flex flex-col gap-1 group cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors">
+                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors truncate min-w-0">
                         {subject.name}
                       </span>
-                      <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                      <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0 whitespace-nowrap">
                         {pct}% · {studied}/{total}
                       </span>
                     </div>

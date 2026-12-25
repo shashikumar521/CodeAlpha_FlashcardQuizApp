@@ -83,7 +83,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   });
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-[100dvh] md:min-h-screen flex flex-col">
       {/* Top App Bar */}
       <header className="h-14 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-md border-b border-light-outline-variant/70 dark:border-dark-outline-variant px-4 md:px-gutter-md lg:px-gutter-lg flex items-center justify-between sticky top-0 z-20">
         <div className="flex items-center gap-2 md:hidden">
@@ -115,7 +115,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-lg z-40 overflow-hidden animate-surface-enter">
+              <div className="fixed inset-x-4 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 rounded-xl sm:rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant shadow-xl sm:shadow-lg z-40 overflow-hidden animate-surface-enter">
                 <div className="px-4 py-3 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
                   <span className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
                     Notifications
@@ -186,7 +186,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Main Scrollable Feed */}
       <main className="flex-1 px-4 pt-5 pb-[calc(6rem+env(safe-area-inset-bottom))] md:p-gutter-lg md:pb-10 max-w-6xl w-full mx-auto flex flex-col gap-5 md:gap-gutter-md lg:gap-gutter-lg">
         {/* Welcome & Primary Actions (open minimal layout on mobile, framed card on tablet/desktop) */}
-        <section className="md:rounded-lg md:bg-light-surface-container-lowest md:dark:bg-dark-surface-container md:border md:border-light-outline-variant md:dark:border-dark-outline-variant md:p-gutter-md lg:p-gutter-lg md:shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-6">
+        <section className="md:rounded-lg md:bg-light-surface-container-lowest md:dark:bg-dark-surface-container md:border md:border-light-outline-variant md:dark:border-dark-outline-variant md:p-gutter-md lg:p-gutter-lg md:shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-6">
           <div className="min-w-0">
             <h1 className="font-headline text-[24px] leading-[30px] font-bold tracking-tight md:text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">
               Hi, {firstName}
@@ -205,21 +205,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 : 'Create your first flashcard to begin building your study deck.'}
             </p>
           </div>
-          <div className="grid grid-cols-2 md:flex md:items-center gap-2.5 shrink-0">
+          <div className="grid grid-cols-2 lg:flex lg:items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => onStartStudying()}
-              className="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-4 lg:px-5 py-3 rounded-lg md:rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg whitespace-nowrap shadow-xs hover:bg-light-primary-container dark:hover:opacity-90 transition-colors cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 lg:px-5 py-3 rounded-lg md:rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[13px] sm:text-label-lg whitespace-nowrap shadow-xs hover:bg-light-primary-container dark:hover:opacity-90 transition-colors cursor-pointer"
             >
-              <Icon name="play_arrow" className="text-[19px]" />
+              <Icon name="play_arrow" className="text-[18px] sm:text-[19px] shrink-0" />
               <span>Start Studying</span>
             </button>
             <button
               type="button"
               onClick={onAddCard}
-              className="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-4 lg:px-5 py-3 rounded-lg md:rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/80 dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-highest transition-colors cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 lg:px-5 py-3 rounded-lg md:rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/80 dark:border-dark-outline-variant font-label text-[13px] sm:text-label-lg whitespace-nowrap hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-highest transition-colors cursor-pointer"
             >
-              <Icon name="add" className="text-[19px]" />
+              <Icon name="add" className="text-[18px] sm:text-[19px] shrink-0" />
               <span>Add Card</span>
             </button>
           </div>
@@ -263,14 +263,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </button>
         </section>
 
-        {/* 2x2 Learning Statistics (4-column on tablet landscape / desktop) */}
-        <section aria-label="Learning statistics" className="grid grid-cols-2 md:grid-cols-4 gap-3 lg:gap-gutter-md">
-          <article className="rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-3.5 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-1">
-            <div className="flex items-center justify-between">
-              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        {/* 2x2 Learning Statistics (4-column on desktop / landscape tablet >= 1024px) */}
+        <section aria-label="Learning statistics" className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-gutter-md">
+          <article className="min-w-0 rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-3.5 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 Total Cards
               </span>
-              <Icon name="style" className="text-[18px] text-light-secondary dark:text-dark-secondary" />
+              <Icon name="style" className="text-[18px] text-light-secondary dark:text-dark-secondary shrink-0" />
             </div>
             <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
               {totalCards}
@@ -280,12 +280,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </span>
           </article>
 
-          <article className="rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-3.5 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-1">
-            <div className="flex items-center justify-between">
-              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <article className="min-w-0 rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-3.5 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 Study Streak
               </span>
-              <Icon name="local_fire_department" className="text-[18px] text-warning" />
+              <Icon name="local_fire_department" className="text-[18px] text-warning shrink-0" />
             </div>
             <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
               {stats.streakDays} {stats.streakDays === 1 ? 'day' : 'days'}
@@ -295,12 +295,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </span>
           </article>
 
-          <article className="rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-3.5 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-1">
-            <div className="flex items-center justify-between">
-              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <article className="min-w-0 rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-3.5 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 Cards Studied
               </span>
-              <Icon name="school" className="text-[18px] text-light-primary dark:text-dark-primary" />
+              <Icon name="school" className="text-[18px] text-light-primary dark:text-dark-primary shrink-0" />
             </div>
             <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
               {studiedCount}
@@ -310,12 +310,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </span>
           </article>
 
-          <article className="rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-3.5 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-1.5">
-            <div className="flex items-center justify-between">
-              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <article className="min-w-0 rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-3.5 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 Progress
               </span>
-              <Icon name="verified" className="text-[18px] text-success" />
+              <Icon name="verified" className="text-[18px] text-success shrink-0" />
             </div>
             <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
               {progressPct}%
@@ -418,11 +418,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     onClick={() => onStartStudying(subject.id)}
                     className="w-full text-left flex flex-col gap-1 group cursor-pointer"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors truncate min-w-0">
                         {subject.name}
                       </span>
-                      <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                      <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">
                         {count} {count === 1 ? 'card' : 'cards'}
                       </span>
                     </div>
@@ -471,7 +471,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {/* Weekly Learning Activity */}
             <section className="rounded-xl md:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-4 md:p-gutter-md shadow-[0_1px_2px_rgba(0,35,111,0.04)] flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <div>
+                <div className="min-w-0">
                   <h2 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
                     Weekly Activity
                   </h2>
@@ -482,7 +482,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('progress')}
-                  className="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:underline cursor-pointer whitespace-nowrap"
+                  className="font-label text-label-md text-light-secondary dark:text-dark-secondary hover:underline cursor-pointer whitespace-nowrap shrink-0"
                 >
                   View Progress
                 </button>
